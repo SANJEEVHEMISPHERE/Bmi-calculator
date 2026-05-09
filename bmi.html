@@ -1,0 +1,47 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <tiile> HTML BODY</tiile>
+    </head>
+    <body>
+        <h1>LETS CALCULATE YOUR BMI ??</h1>
+        <form class="form">
+            <p><label>Height in cm</label><input type="text" id="height"></p> 
+            <p><label>Weight in KG</label><input type="text" id="weight"></p>
+            <button>CALCULATE</button>
+                <div id="result"></div>
+                <div id="weigth_guid">
+
+                </div>
+        </form>
+    </body>
+    <script>
+        const form=document.querySelector('form');
+        //const height =parseInt(document.getElementById("height").value)// parseint is use to convert the strig value into integer
+        // asking for height here will give empyt value as here when event runs but the page is currently having no value in height
+        form.addEventListener('submit',function(e){
+            e.preventDefault();// this method is use to stop for get or post property
+            const height =parseInt(document.getElementById("height").value);// parseint is use to convert the strig value into integer
+            const weight =parseInt(document.getElementById("weight").value);// parseint is use to convert the strig value into integer
+            const result=document.querySelector('#result');
+            if(height === '' || height <=0 || isNaN(height))//here we use method isNaN() intend of heigth= Nan becuase it is an old method of doing so
+            {
+                result.innerHTML = "Please enter a valid height"
+
+            }
+            else if(weight === '' || weight <=0 || isNaN(weight))//here we use method isNaN() intend of heigth= Nan becuase it is an old method of doing so
+            {
+                result.innerHTML = "Please enter a valid weigth"
+
+            }
+            else{
+               const fin= (weight / ((height * height) / 10000)).toFixed(2);
+               result.innerHTML=`the BMI of your is ${fin}`
+                
+            }
+        });
+
+        
+         
+    </script>
+</html>
